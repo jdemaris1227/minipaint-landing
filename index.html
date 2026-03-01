@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>minipAInt — The Digital Museum for Miniature Painters</title>
+<meta name="description" content="Your minis deserve more than a feed. Welcome to the museum.">
+<meta property="og:title" content="minipAInt — The Digital Museum for Miniature Painters">
+<meta property="og:description" content="Upload your work. Let the curator handle the rest. Discover painters who inspire you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minipaint.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deep: #0a0a0b;
+    --bg-card: #141416;
+    --bg-card-hover: #1a1a1e;
+    --bg-surface: #111113;
+    --text-primary: #e8e6e1;
+    --text-secondary: #8a8780;
+    --text-muted: #5a5854;
+    --accent-warm: #c4956a;
+    --accent-warm-dim: #a07a55;
+    --accent-warm-glow: rgba(196, 149, 106, 0.08);
+    --accent-cool: #6a8fa4;
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --border-hover: rgba(255, 255, 255, 0.08);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--grain);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ═══════ NAV ═══════ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, var(--bg-deep) 0%, transparent 100%);
+    transition: background 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(10, 10, 11, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--accent-warm);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-cta {
+    padding: 0.6rem 1.6rem;
+    background: transparent;
+    border: 1px solid var(--accent-warm-dim);
+    color: var(--accent-warm) !important;
+    border-radius: 2px;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-warm) !important;
+    color: var(--bg-deep) !important;
+  }
+
+  /* ═══════ HERO ═══════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 6rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 70%;
+    background: radial-gradient(ellipse at center, rgba(196, 149, 106, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-overline {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 900px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2.2rem;
+    background: var(--accent-warm);
+    color: var(--bg-deep);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #d4a57a;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(196, 149, 106, 0.2);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border-hover);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ═══════ SECTIONS ═══════ */
+  section {
+    padding: 8rem 2rem;
+    position: relative;
+  }
+
+  .section-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-warm-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.85;
+  }
+
+  /* ═══════ APP PREVIEW ═══════ */
+  .app-preview {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .preview-screenshot {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .preview-screenshot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .phone-frame {
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .phone-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ═══════ MUSEUM SECTION ═══════ */
+  .museum {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .museum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  /* ═══════ MAGIC SECTION ═══════ */
+  .magic-section {
+    border-top: 1px solid var(--border-subtle);
+    background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-surface) 50%, var(--bg-deep) 100%);
+  }
+
+  .magic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  /* ═══════ TRIBE SECTION ═══════ */
+  .tribe-section {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .tribe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .tribe-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    transition: all 0.4s ease;
+  }
+
+  .tribe-card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+  }
+
+  .tribe-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+
+  .tribe-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .tribe-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ═══════ HOW IT WORKS ═══════ */
+  .how-section {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin-top: 4rem;
+  }
+
+  .step {
+    padding: 2.5rem 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    transition: all 0.4s ease;
+    position: relative;
+  }
+
+  .step:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+  }
+
+  .step-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent-warm);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .step h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ═══════ AI PLEDGE ═══════ */
+  .pledge-section {
+    border-top: 1px solid var(--border-subtle);
+    background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-surface) 50%, var(--bg-deep) 100%);
+  }
+
+  .pledge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .pledge-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .pledge-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .pledge-item h4 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+    color: var(--text-primary);
+  }
+
+  .pledge-item p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ═══════ FOUNDING ═══════ */
+  .founding {
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+
+  .founding .section-label,
+  .founding .section-title,
+  .founding .section-body {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .founding-card {
+    max-width: 680px;
+    margin: 4rem auto 0;
+    background: var(--bg-card);
+    border: 1px solid var(--accent-warm-dim);
+    border-radius: 12px;
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .founding-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top center, rgba(196, 149, 106, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .founding-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(196, 149, 106, 0.1);
+    border: 1px solid rgba(196, 149, 106, 0.2);
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 2rem;
+  }
+
+  .founding-card h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .founding-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 2rem 0;
+    text-align: left;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .perk-check {
+    color: var(--accent-warm);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .founding-counter {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .counter-bar {
+    height: 3px;
+    background: var(--bg-surface);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+  }
+
+  .counter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-warm-dim), var(--accent-warm));
+    border-radius: 2px;
+    transition: width 1.5s ease;
+  }
+
+  .counter-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .counter-text strong {
+    color: var(--accent-warm);
+    font-weight: 500;
+  }
+
+  /* ═══════ CTA SECTION ═══════ */
+  .final-cta {
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    padding: 10rem 2rem;
+    position: relative;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 60%;
+    background: radial-gradient(ellipse at center bottom, rgba(196, 149, 106, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .final-cta h2 em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+
+  .final-cta p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ═══════ FOOTER ═══════ */
+  footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .footer-logo span { color: var(--accent-warm-dim); font-style: italic; }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+  }
+
+  .footer-links a:hover { color: var(--text-secondary); }
+
+  /* ═══════ ANIMATIONS ═══════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ═══════ RESPONSIVE ═══════ */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .museum-grid,
+    .magic-grid,
+    .preview-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .steps,
+    .tribe-grid { grid-template-columns: 1fr; }
+    .pledge-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 7rem 1.5rem 5rem; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">minip<span>AI</span>nt</a>
+  <ul class="nav-links">
+    <li><a href="#museum">The Museum</a></li>
+    <li><a href="#magic">The Curator</a></li>
+    <li><a href="#pledge">Our Promise</a></li>
+    <li><a href="#founding" class="nav-cta">Get Early Access</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-overline">The Digital Museum for Miniature Painters</p>
+  <h1>Your minis deserve<br>more than <em>a feed</em></h1>
+  <p class="hero-sub">Upload your work. Let the curator handle the rest. Slip into showcases of painters who inspire you. Welcome to the museum.</p>
+  <div class="hero-actions">
+    <a href="#founding" class="btn-primary">Get Early Access</a>
+    <a href="#museum" class="btn-secondary">Explore</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Enter</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- APP PREVIEW -->
+<section class="app-preview">
+  <div class="section-container">
+    <div class="preview-grid reveal">
+      <div class="preview-screenshot">
+        <img src="feed-desktop.png" alt="minipAInt feed — showcases of painted miniatures" loading="lazy">
+      </div>
+      <div class="phone-frame">
+        <img src="feed-mobile.png" alt="minipAInt on mobile" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MUSEUM -->
+<section id="museum" class="museum">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">The Museum</p>
+      <h2 class="section-title">Every mini gets <em>a gallery wall</em></h2>
+      <p class="section-body">Not a grid of thumbnails. Not a scrolling feed that buries your best work. A showcase — hero shot, every angle, the whole story. Upload your photos and the museum builds itself around your collection.</p>
+    </div>
+
+    <div class="museum-grid">
+      <div class="preview-screenshot reveal reveal-delay-1">
+        <img src="showcase-desktop.png" alt="Showcase detail view with full-screen miniature photography" loading="lazy">
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="phone-frame">
+          <img src="showcase-mobile.png" alt="Showcase on mobile with metadata and thumbnails" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE CURATOR -->
+<section id="magic" class="magic-section">
+  <div class="section-container">
+    <div class="magic-grid">
+      <div class="reveal">
+        <p class="section-label">Your Curator</p>
+        <h2 class="section-title">Every collection deserves<br><em>a curator</em></h2>
+        <p class="section-body">The moment your photos arrive, MiniPaint studies them. Game systems, factions, painting techniques, color palettes, even the specific paints on your palette — identified from your work, not typed into a form.</p>
+        <p class="section-body" style="margin-top: 1.2rem;">Showcases form around your armies, your techniques, your finest pieces. The more you share, the more your curator learns what makes your work yours.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="preview-screenshot">
+          <img src="upload-desktop.png" alt="Upload your miniature photos — automatic tagging and showcase creation" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND YOUR TRIBE -->
+<section id="tribe" class="tribe-section">
+  <div class="section-container">
+    <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
+      <p class="section-label">Discovery</p>
+      <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Find painters who <em>see what you see</em></h2>
+      <p class="section-body" style="margin-left: auto; margin-right: auto;">MiniPaint connects you with painters who share your game systems, techniques, and taste. Not through algorithms designed to keep you scrolling — through genuine shared passion for the craft.</p>
+    </div>
+
+    <div class="tribe-grid">
+      <div class="tribe-card reveal reveal-delay-1">
+        <div class="tribe-icon" style="background: rgba(196, 149, 106, 0.08);">🎨</div>
+        <h3>By Technique</h3>
+        <p>Find the NMM masters, the wet blending wizards, the OSL specialists. Discover painters who've solved the problems you're working through right now.</p>
+      </div>
+      <div class="tribe-card reveal reveal-delay-2">
+        <div class="tribe-icon" style="background: rgba(106, 143, 164, 0.08);">⚔️</div>
+        <h3>By System</h3>
+        <p>Whether you paint 40K, Age of Sigmar, Infinity, or historical — find your community. See how others approach the same factions and models you love.</p>
+      </div>
+      <div class="tribe-card reveal reveal-delay-3">
+        <div class="tribe-icon" style="background: rgba(149, 196, 106, 0.08);">✦</div>
+        <h3>By Taste</h3>
+        <p>The more you explore, the more MiniPaint understands what inspires you. Your feed evolves around the work you love — not what gets the most clicks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-container">
+    <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Sixty seconds to <em>your museum</em></h2>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">01</div>
+        <h3>Upload your work</h3>
+        <p>Drag in your photos. MiniPaint's AI curator identifies game systems, techniques, factions, and paints — no tagging, no sorting, no forms.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">02</div>
+        <h3>Your gallery builds itself</h3>
+        <p>Showcases form automatically around your collection. Your armies, your techniques, your display pieces — each gets its own gallery wall.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-number">03</div>
+        <h3>Find your people</h3>
+        <p>Browse showcases from painters around the world. Follow artists who inspire you. Discover your tribe through shared craft, not algorithms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI PLEDGE -->
+<section id="pledge" class="pledge-section">
+  <div class="section-container">
+    <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
+      <p class="section-label">Our Promise</p>
+      <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Your work, <em>your terms</em></h2>
+      <p class="section-body" style="margin-left: auto; margin-right: auto;">Everything MiniPaint knows about you, you told it by painting. Here's what we'll never do.</p>
+    </div>
+
+    <div class="pledge-grid">
+      <div class="pledge-item reveal reveal-delay-1">
+        <span class="pledge-icon">🔒</span>
+        <div>
+          <h4>No ads. No tracking.</h4>
+          <p>We don't sell your data. We don't serve ads. Your data makes your experience better — not someone else's bottom line.</p>
+        </div>
+      </div>
+      <div class="pledge-item reveal reveal-delay-2">
+        <span class="pledge-icon">🖼️</span>
+        <div>
+          <h4>Your photos stay yours</h4>
+          <p>You control whether your photos help improve MiniPaint's AI. One toggle in Settings, off anytime. No tricks, no buried terms.</p>
+        </div>
+      </div>
+      <div class="pledge-item reveal reveal-delay-3">
+        <span class="pledge-icon">📵</span>
+        <div>
+          <h4>No creepy permissions</h4>
+          <p>We never access your camera roll, contacts, location, or microphone. MiniPaint only sees what you upload.</p>
+        </div>
+      </div>
+      <div class="pledge-item reveal">
+        <span class="pledge-icon">🚪</span>
+        <div>
+          <h4>Your data is portable</h4>
+          <p>Export everything — photos, metadata, engagement history. Delete your account and it's gone. For real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDING 5,000 -->
+<section id="founding" class="founding">
+  <div class="section-container">
+    <div class="reveal">
+      <p class="section-label">Founding 5,000</p>
+      <h2 class="section-title" style="margin-left: auto; margin-right: auto;">The museum is opening.<br><em>Be here first.</em></h2>
+      <p class="section-body" style="margin-left: auto; margin-right: auto;">The first 5,000 painters get early access and a permanent Founder's badge. You helped build the museum.</p>
+    </div>
+
+    <div class="founding-card reveal reveal-delay-1">
+      <div class="founding-badge">✦ Founding Member</div>
+      <h3>What Founders Get</h3>
+      <div class="founding-perks">
+        <div class="perk">
+          <span class="perk-check">✓</span>
+          Early access before public launch
+        </div>
+        <div class="perk">
+          <span class="perk-check">✓</span>
+          Permanent Founder badge on your profile
+        </div>
+        <div class="perk">
+          <span class="perk-check">✓</span>
+          Priority access to new features as they ship
+        </div>
+        <div class="perk">
+          <span class="perk-check">✓</span>
+          Shape the museum — your feedback builds what comes next
+        </div>
+      </div>
+      <div class="founding-counter">
+        <div class="counter-bar">
+          <div class="counter-fill" id="counterFill"></div>
+        </div>
+        <p class="counter-text"><strong id="founderCount">0</strong> of 5,000 spots claimed</p>
+      </div>
+      <a href="https://minipaint.studio" class="btn-primary" style="margin-top: 2rem;">Claim Your Spot</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="section-container reveal">
+    <h2>The doors are open.<br><em>Come paint with us.</em></h2>
+    <p>Your collection is waiting for its gallery. Your tribe is already inside.</p>
+    <a href="https://minipaint.studio" class="btn-primary">Enter the Museum</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">minip<span>AI</span>nt</span>
+  <ul class="footer-links">
+    <li><a href="https://minipaint.studio/privacy">Privacy</a></li>
+    <li><a href="https://minipaint.studio/terms">Terms</a></li>
+    <li><a href="mailto:support@minipaint.app">Support</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Founder counter — TODO: wire to real Supabase count
+  const counterFill = document.getElementById('counterFill');
+  const founderCount = document.getElementById('founderCount');
+  let counted = false;
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      // TODO: fetch real count from Supabase API
+      const target = 0;
+      founderCount.textContent = target.toLocaleString();
+      counterFill.style.width = (target / 5000 * 100) + '%';
+    }
+  }, { threshold: 0.5 });
+
+  counterObserver.observe(document.querySelector('.founding-counter'));
+</script>
+</body>
+</html>
