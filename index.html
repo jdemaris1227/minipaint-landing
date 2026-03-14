@@ -32,6 +32,8 @@
     --font-display: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'DM Sans', -apple-system, sans-serif;
     --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    --success: #6ab87a;
+    --error: #c46a6a;
   }
 
   html { scroll-behavior: smooth; }
@@ -55,7 +57,7 @@
     z-index: 9999;
   }
 
-  /* ═══════ NAV ═══════ */
+  /* NAV */
   nav {
     position: fixed;
     top: 0;
@@ -125,7 +127,7 @@
     color: var(--bg-deep) !important;
   }
 
-  /* ═══════ HERO ═══════ */
+  /* HERO */
   .hero {
     min-height: 100vh;
     display: flex;
@@ -224,6 +226,13 @@
     box-shadow: 0 8px 30px rgba(196, 149, 106, 0.2);
   }
 
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
   .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -274,7 +283,7 @@
     animation: scrollPulse 2s ease infinite;
   }
 
-  /* ═══════ SECTIONS ═══════ */
+  /* SECTIONS */
   section {
     padding: 8rem 2rem;
     position: relative;
@@ -318,61 +327,51 @@
     line-height: 1.85;
   }
 
-  /* ═══════ APP PREVIEW ═══════ */
-  .app-preview {
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .preview-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 3rem;
-    align-items: center;
-    margin-top: 4rem;
-  }
-
-  .preview-screenshot {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  }
-
-  .preview-screenshot img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .phone-frame {
-    max-width: 300px;
-    margin: 0 auto;
-    border-radius: 24px;
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  }
-
-  .phone-frame img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* ═══════ MUSEUM SECTION ═══════ */
+  /* MUSEUM SECTION */
   .museum {
     border-top: 1px solid var(--border-subtle);
   }
 
-  .museum-grid {
+  .museum-features {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
     margin-top: 4rem;
   }
 
-  /* ═══════ MAGIC SECTION ═══════ */
+  .museum-feature {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    transition: all 0.4s ease;
+  }
+
+  .museum-feature:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+  }
+
+  .museum-feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    opacity: 0.7;
+  }
+
+  .museum-feature h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+  }
+
+  .museum-feature p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* MAGIC SECTION */
   .magic-section {
     border-top: 1px solid var(--border-subtle);
     background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-surface) 50%, var(--bg-deep) 100%);
@@ -386,7 +385,30 @@
     margin-top: 4rem;
   }
 
-  /* ═══════ TRIBE SECTION ═══════ */
+  .tag-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    background: rgba(196, 149, 106, 0.08);
+    border: 1px solid rgba(196, 149, 106, 0.15);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--accent-warm);
+    letter-spacing: 0.02em;
+  }
+
+  .tag-pill.system { background: rgba(106, 143, 164, 0.08); border-color: rgba(106, 143, 164, 0.15); color: var(--accent-cool); }
+  .tag-pill.technique { background: rgba(149, 196, 106, 0.08); border-color: rgba(149, 196, 106, 0.15); color: #95c46a; }
+
+  /* TRIBE SECTION */
   .tribe-section {
     border-top: 1px solid var(--border-subtle);
   }
@@ -436,7 +458,7 @@
     line-height: 1.7;
   }
 
-  /* ═══════ HOW IT WORKS ═══════ */
+  /* HOW IT WORKS */
   .how-section {
     border-top: 1px solid var(--border-subtle);
   }
@@ -485,7 +507,7 @@
     line-height: 1.7;
   }
 
-  /* ═══════ AI PLEDGE ═══════ */
+  /* AI PLEDGE */
   .pledge-section {
     border-top: 1px solid var(--border-subtle);
     background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-surface) 50%, var(--bg-deep) 100%);
@@ -528,7 +550,7 @@
     line-height: 1.7;
   }
 
-  /* ═══════ FOUNDING ═══════ */
+  /* FOUNDING */
   .founding {
     border-top: 1px solid var(--border-subtle);
     text-align: center;
@@ -609,6 +631,48 @@
     flex-shrink: 0;
   }
 
+  /* EMAIL FORM */
+  .email-form {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .email-form input[type="email"] {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hover);
+    border-radius: 2px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .email-form input[type="email"]::placeholder {
+    color: var(--text-muted);
+  }
+
+  .email-form input[type="email"]:focus {
+    border-color: var(--accent-warm-dim);
+  }
+
+  .form-message {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    min-height: 1.4em;
+    transition: all 0.3s ease;
+  }
+
+  .form-message.success { color: var(--success); }
+  .form-message.error { color: var(--error); }
+
   .founding-counter {
     margin-top: 2rem;
     padding-top: 2rem;
@@ -642,7 +706,7 @@
     font-weight: 500;
   }
 
-  /* ═══════ CTA SECTION ═══════ */
+  /* CTA SECTION */
   .final-cta {
     border-top: 1px solid var(--border-subtle);
     text-align: center;
@@ -684,7 +748,7 @@
     margin-right: auto;
   }
 
-  /* ═══════ FOOTER ═══════ */
+  /* FOOTER */
   footer {
     border-top: 1px solid var(--border-subtle);
     padding: 3rem;
@@ -720,7 +784,7 @@
 
   .footer-links a:hover { color: var(--text-secondary); }
 
-  /* ═══════ ANIMATIONS ═══════ */
+  /* ANIMATIONS */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
@@ -746,17 +810,16 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
 
-  /* ═══════ RESPONSIVE ═══════ */
+  /* RESPONSIVE */
   @media (max-width: 900px) {
     nav { padding: 1.2rem 1.5rem; }
     .nav-links { display: none; }
     section { padding: 5rem 1.5rem; }
-    .museum-grid,
-    .magic-grid,
-    .preview-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .magic-grid { grid-template-columns: 1fr; gap: 3rem; }
     .steps,
     .tribe-grid { grid-template-columns: 1fr; }
     .pledge-grid { grid-template-columns: 1fr; }
+    .museum-features { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 1.5rem; text-align: center; }
   }
 
@@ -764,6 +827,7 @@
     .hero { padding: 7rem 1.5rem 5rem; }
     .hero-actions { flex-direction: column; width: 100%; }
     .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    .email-form { flex-direction: column; }
   }
 </style>
 </head>
@@ -776,7 +840,7 @@
     <li><a href="#museum">The Museum</a></li>
     <li><a href="#magic">The Curator</a></li>
     <li><a href="#pledge">Our Promise</a></li>
-    <li><a href="#founding" class="nav-cta">Get Early Access</a></li>
+    <li><a href="#founding" class="nav-cta">Claim Your Spot</a></li>
   </ul>
 </nav>
 
@@ -784,28 +848,14 @@
 <section class="hero">
   <p class="hero-overline">The Digital Museum for Miniature Painters</p>
   <h1>Your minis deserve<br>more than <em>a feed</em></h1>
-  <p class="hero-sub">Upload your work. Let the curator handle the rest. Slip into showcases of painters who inspire you. Welcome to the museum.</p>
+  <p class="hero-sub">Upload your work. Let the AI curator handle the rest. Slip into showcases of painters who inspire you. Welcome to the museum.</p>
   <div class="hero-actions">
-    <a href="#founding" class="btn-primary">Get Early Access</a>
-    <a href="#museum" class="btn-secondary">Explore</a>
+    <a href="#founding" class="btn-primary">Claim Your Spot</a>
+    <a href="#museum" class="btn-secondary">See How It Works</a>
   </div>
   <div class="scroll-hint">
     <span>Enter</span>
     <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- APP PREVIEW -->
-<section class="app-preview">
-  <div class="section-container">
-    <div class="preview-grid reveal">
-      <div class="preview-screenshot">
-        <img src="feed-desktop.png" alt="minipAInt feed — showcases of painted miniatures" loading="lazy">
-      </div>
-      <div class="phone-frame">
-        <img src="feed-mobile.png" alt="minipAInt on mobile" loading="lazy">
-      </div>
-    </div>
   </div>
 </section>
 
@@ -815,17 +865,29 @@
     <div class="reveal">
       <p class="section-label">The Museum</p>
       <h2 class="section-title">Every mini gets <em>a gallery wall</em></h2>
-      <p class="section-body">Not a grid of thumbnails. Not a scrolling feed that buries your best work. A showcase — hero shot, every angle, the whole story. Upload your photos and the museum builds itself around your collection.</p>
+      <p class="section-body">Not a grid of thumbnails. Not a scrolling feed that buries your best work. A showcase — hero shot, every angle, the whole story. Your museum builds itself around your collection.</p>
     </div>
 
-    <div class="museum-grid">
-      <div class="preview-screenshot reveal reveal-delay-1">
-        <img src="showcase-desktop.png" alt="Showcase detail view with full-screen miniature photography" loading="lazy">
+    <div class="museum-features">
+      <div class="museum-feature reveal reveal-delay-1">
+        <div class="museum-feature-icon">&#9670;</div>
+        <h3>Showcases, Not Posts</h3>
+        <p>Each project gets its own gallery wall. Hero shot front and center, supporting angles underneath. Flip the card for the full story — techniques, paints, game system.</p>
       </div>
-      <div class="reveal reveal-delay-2">
-        <div class="phone-frame">
-          <img src="showcase-mobile.png" alt="Showcase on mobile with metadata and thumbnails" loading="lazy">
-        </div>
+      <div class="museum-feature reveal reveal-delay-2">
+        <div class="museum-feature-icon">&#9671;</div>
+        <h3>Your Profile Is a Gallery</h3>
+        <p>Visitors browse your collection the way they'd walk a museum. No ads, no noise. Just your work, beautifully presented.</p>
+      </div>
+      <div class="museum-feature reveal reveal-delay-3">
+        <div class="museum-feature-icon">&#9733;</div>
+        <h3>Honors, Not Likes</h3>
+        <p>Five honors per day. Limited supply means each one carries weight. When someone honors your work, they're saying it stopped them in their tracks.</p>
+      </div>
+      <div class="museum-feature reveal">
+        <div class="museum-feature-icon">&#9906;</div>
+        <h3>Search Everything</h3>
+        <p>Find painters by technique, game system, faction, or paint brand. Browse by tag, not algorithm. Discover work that speaks to you.</p>
       </div>
     </div>
   </div>
@@ -838,13 +900,24 @@
       <div class="reveal">
         <p class="section-label">Your Curator</p>
         <h2 class="section-title">Every collection deserves<br><em>a curator</em></h2>
-        <p class="section-body">The moment your photos arrive, MiniPaint studies them. Game systems, factions, painting techniques, color palettes, even the specific paints on your palette — identified from your work, not typed into a form.</p>
+        <p class="section-body">The moment your photos arrive, minipAInt studies them. Game systems, factions, painting techniques, color palettes, even the specific paints on your palette — identified from your work, not typed into a form.</p>
         <p class="section-body" style="margin-top: 1.2rem;">Showcases form around your armies, your techniques, your finest pieces. The more you share, the more your curator learns what makes your work yours.</p>
       </div>
 
       <div class="reveal reveal-delay-2">
-        <div class="preview-screenshot">
-          <img src="upload-desktop.png" alt="Upload your miniature photos — automatic tagging and showcase creation" loading="lazy">
+        <div class="tag-demo">
+          <span class="tag-pill system">Warhammer 40K</span>
+          <span class="tag-pill system">Space Marines</span>
+          <span class="tag-pill technique">NMM Gold</span>
+          <span class="tag-pill">Retributor Armour</span>
+          <span class="tag-pill technique">Edge Highlighting</span>
+          <span class="tag-pill">Leadbelcher</span>
+          <span class="tag-pill system">Ultramarines</span>
+          <span class="tag-pill technique">Wet Blending</span>
+          <span class="tag-pill">Nuln Oil</span>
+          <span class="tag-pill technique">Object Source Lighting</span>
+          <span class="tag-pill system">Age of Sigmar</span>
+          <span class="tag-pill">Contrast Paint</span>
         </div>
       </div>
     </div>
@@ -857,24 +930,24 @@
     <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
       <p class="section-label">Discovery</p>
       <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Find painters who <em>see what you see</em></h2>
-      <p class="section-body" style="margin-left: auto; margin-right: auto;">MiniPaint connects you with painters who share your game systems, techniques, and taste. Not through algorithms designed to keep you scrolling — through genuine shared passion for the craft.</p>
+      <p class="section-body" style="margin-left: auto; margin-right: auto;">minipAInt connects you with painters who share your game systems, techniques, and taste. Not through algorithms designed to keep you scrolling — through genuine shared passion for the craft.</p>
     </div>
 
     <div class="tribe-grid">
       <div class="tribe-card reveal reveal-delay-1">
-        <div class="tribe-icon" style="background: rgba(196, 149, 106, 0.08);">🎨</div>
+        <div class="tribe-icon" style="background: rgba(196, 149, 106, 0.08);">&#9734;</div>
         <h3>By Technique</h3>
         <p>Find the NMM masters, the wet blending wizards, the OSL specialists. Discover painters who've solved the problems you're working through right now.</p>
       </div>
       <div class="tribe-card reveal reveal-delay-2">
-        <div class="tribe-icon" style="background: rgba(106, 143, 164, 0.08);">⚔️</div>
+        <div class="tribe-icon" style="background: rgba(106, 143, 164, 0.08);">&#9876;</div>
         <h3>By System</h3>
         <p>Whether you paint 40K, Age of Sigmar, Infinity, or historical — find your community. See how others approach the same factions and models you love.</p>
       </div>
       <div class="tribe-card reveal reveal-delay-3">
-        <div class="tribe-icon" style="background: rgba(149, 196, 106, 0.08);">✦</div>
+        <div class="tribe-icon" style="background: rgba(149, 196, 106, 0.08);">&#10022;</div>
         <h3>By Taste</h3>
-        <p>The more you explore, the more MiniPaint understands what inspires you. Your feed evolves around the work you love — not what gets the most clicks.</p>
+        <p>The more you explore, the more minipAInt understands what inspires you. Your feed evolves around the work you love — not what gets the most clicks.</p>
       </div>
     </div>
   </div>
@@ -884,25 +957,25 @@
 <section class="how-section">
   <div class="section-container">
     <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
-      <p class="section-label">How It Works</p>
-      <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Sixty seconds to <em>your museum</em></h2>
+      <p class="section-label">Become a Founder</p>
+      <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Three uploads to <em>your founder badge</em></h2>
     </div>
 
     <div class="steps">
       <div class="step reveal reveal-delay-1">
         <div class="step-number">01</div>
-        <h3>Upload your work</h3>
-        <p>Drag in your photos. MiniPaint's AI curator identifies game systems, techniques, factions, and paints — no tagging, no sorting, no forms.</p>
+        <h3>Drop your email</h3>
+        <p>Reserve your spot in the founding 5,000. We'll send you a link to sign up with Google, Discord, or Apple.</p>
       </div>
       <div class="step reveal reveal-delay-2">
         <div class="step-number">02</div>
-        <h3>Your gallery builds itself</h3>
-        <p>Showcases form automatically around your collection. Your armies, your techniques, your display pieces — each gets its own gallery wall.</p>
+        <h3>Sign up &amp; upload 3 photos</h3>
+        <p>Create your account and upload three miniature photos. The AI curator auto-tags your work and builds your first showcase.</p>
       </div>
       <div class="step reveal reveal-delay-3">
         <div class="step-number">03</div>
-        <h3>Find your people</h3>
-        <p>Browse showcases from painters around the world. Follow artists who inspire you. Discover your tribe through shared craft, not algorithms.</p>
+        <h3>Earn your Founder badge</h3>
+        <p>Three uploads and you're in. Permanent Founder badge, early access, and priority on every feature we ship.</p>
       </div>
     </div>
   </div>
@@ -914,33 +987,33 @@
     <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
       <p class="section-label">Our Promise</p>
       <h2 class="section-title" style="margin-left: auto; margin-right: auto;">Your work, <em>your terms</em></h2>
-      <p class="section-body" style="margin-left: auto; margin-right: auto;">Everything MiniPaint knows about you, you told it by painting. Here's what we'll never do.</p>
+      <p class="section-body" style="margin-left: auto; margin-right: auto;">Everything minipAInt knows about you, you told it by painting. Here's what we'll never do.</p>
     </div>
 
     <div class="pledge-grid">
       <div class="pledge-item reveal reveal-delay-1">
-        <span class="pledge-icon">🔒</span>
+        <span class="pledge-icon" style="color: var(--accent-warm);">&#9670;</span>
         <div>
           <h4>No ads. No tracking.</h4>
           <p>We don't sell your data. We don't serve ads. Your data makes your experience better — not someone else's bottom line.</p>
         </div>
       </div>
       <div class="pledge-item reveal reveal-delay-2">
-        <span class="pledge-icon">🖼️</span>
+        <span class="pledge-icon" style="color: var(--accent-warm);">&#9671;</span>
         <div>
           <h4>Your photos stay yours</h4>
-          <p>You control whether your photos help improve MiniPaint's AI. One toggle in Settings, off anytime. No tricks, no buried terms.</p>
+          <p>You control whether your photos help improve minipAInt's AI. One toggle in Settings, off anytime. No tricks, no buried terms.</p>
         </div>
       </div>
       <div class="pledge-item reveal reveal-delay-3">
-        <span class="pledge-icon">📵</span>
+        <span class="pledge-icon" style="color: var(--accent-warm);">&#9733;</span>
         <div>
           <h4>No creepy permissions</h4>
-          <p>We never access your camera roll, contacts, location, or microphone. MiniPaint only sees what you upload.</p>
+          <p>We never access your camera roll, contacts, location, or microphone. minipAInt only sees what you upload.</p>
         </div>
       </div>
       <div class="pledge-item reveal">
-        <span class="pledge-icon">🚪</span>
+        <span class="pledge-icon" style="color: var(--accent-warm);">&#10022;</span>
         <div>
           <h4>Your data is portable</h4>
           <p>Export everything — photos, metadata, engagement history. Delete your account and it's gone. For real.</p>
@@ -956,37 +1029,43 @@
     <div class="reveal">
       <p class="section-label">Founding 5,000</p>
       <h2 class="section-title" style="margin-left: auto; margin-right: auto;">The museum is opening.<br><em>Be here first.</em></h2>
-      <p class="section-body" style="margin-left: auto; margin-right: auto;">The first 5,000 painters get early access and a permanent Founder's badge. You helped build the museum.</p>
+      <p class="section-body" style="margin-left: auto; margin-right: auto;">The first 5,000 painters who sign up and upload 3 photos earn a permanent Founder badge. You helped build the museum.</p>
     </div>
 
     <div class="founding-card reveal reveal-delay-1">
-      <div class="founding-badge">✦ Founding Member</div>
+      <div class="founding-badge">&#10022; Founding Member</div>
       <h3>What Founders Get</h3>
       <div class="founding-perks">
         <div class="perk">
-          <span class="perk-check">✓</span>
+          <span class="perk-check">&#10003;</span>
           Early access before public launch
         </div>
         <div class="perk">
-          <span class="perk-check">✓</span>
+          <span class="perk-check">&#10003;</span>
           Permanent Founder badge on your profile
         </div>
         <div class="perk">
-          <span class="perk-check">✓</span>
+          <span class="perk-check">&#10003;</span>
           Priority access to new features as they ship
         </div>
         <div class="perk">
-          <span class="perk-check">✓</span>
+          <span class="perk-check">&#10003;</span>
           Shape the museum — your feedback builds what comes next
         </div>
       </div>
+
+      <form class="email-form" id="founderForm">
+        <input type="email" id="founderEmail" placeholder="painter@example.com" required autocomplete="email">
+        <button type="submit" class="btn-primary" id="founderSubmit">Claim Your Spot</button>
+      </form>
+      <p class="form-message" id="formMessage"></p>
+
       <div class="founding-counter">
         <div class="counter-bar">
           <div class="counter-fill" id="counterFill"></div>
         </div>
-        <p class="counter-text"><strong id="founderCount">0</strong> of 5,000 spots claimed</p>
+        <p class="counter-text"><strong id="founderCount">-</strong> of 5,000 founders &middot; <strong id="waitlistCount">-</strong> on the waitlist</p>
       </div>
-      <a href="https://minipaint.studio" class="btn-primary" style="margin-top: 2rem;">Claim Your Spot</a>
     </div>
   </div>
 </section>
@@ -996,7 +1075,7 @@
   <div class="section-container reveal">
     <h2>The doors are open.<br><em>Come paint with us.</em></h2>
     <p>Your collection is waiting for its gallery. Your tribe is already inside.</p>
-    <a href="https://minipaint.studio" class="btn-primary">Enter the Museum</a>
+    <a href="#founding" class="btn-primary">Claim Your Spot</a>
   </div>
 </section>
 
@@ -1011,13 +1090,45 @@
 </footer>
 
 <script>
-  // Nav scroll effect
+  // ─── Supabase Config ───
+  const SUPABASE_URL = 'https://qxoctwedwaorpwjefflt.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4b2N0d2Vkd2FvcnB3amVmZmx0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3NzE5MzEsImV4cCI6MjA4NzM0NzkzMX0.ulPIrMd9jOmFdAa3DAutFUjpkGbYaSjDuKcoco7uXVE';
+  const APP_URL = 'https://minipaint.studio';
+
+  // ─── Supabase REST helpers (no SDK needed) ───
+  async function supabaseRpc(fnName) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!res.ok) return null;
+    return res.json();
+  }
+
+  async function supabaseInsert(table, data) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify(data),
+    });
+    return res;
+  }
+
+  // ─── Nav scroll effect ───
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 60);
   });
 
-  // Reveal on scroll
+  // ─── Reveal on scroll ───
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1026,25 +1137,95 @@
       }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
   reveals.forEach(el => observer.observe(el));
 
-  // Founder counter — TODO: wire to real Supabase count
+  // ─── Founding counter ───
   const counterFill = document.getElementById('counterFill');
-  const founderCount = document.getElementById('founderCount');
-  let counted = false;
+  const founderCountEl = document.getElementById('founderCount');
+  const waitlistCountEl = document.getElementById('waitlistCount');
 
+  async function loadCounts() {
+    const [founders, waitlist] = await Promise.all([
+      supabaseRpc('get_founding_count'),
+      supabaseRpc('get_waitlist_count'),
+    ]);
+    const fCount = founders ?? 0;
+    const wCount = waitlist ?? 0;
+    founderCountEl.textContent = Number(fCount).toLocaleString();
+    waitlistCountEl.textContent = Number(wCount).toLocaleString();
+    counterFill.style.width = (fCount / 5000 * 100) + '%';
+  }
+
+  // Load counts when the section scrolls into view
+  let countsLoaded = false;
   const counterObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !counted) {
-      counted = true;
-      // TODO: fetch real count from Supabase API
-      const target = 0;
-      founderCount.textContent = target.toLocaleString();
-      counterFill.style.width = (target / 5000 * 100) + '%';
+    if (entries[0].isIntersecting && !countsLoaded) {
+      countsLoaded = true;
+      loadCounts();
     }
-  }, { threshold: 0.5 });
-
+  }, { threshold: 0.3 });
   counterObserver.observe(document.querySelector('.founding-counter'));
+
+  // ─── Email form submission ───
+  const form = document.getElementById('founderForm');
+  const emailInput = document.getElementById('founderEmail');
+  const submitBtn = document.getElementById('founderSubmit');
+  const formMessage = document.getElementById('formMessage');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Claiming...';
+    formMessage.textContent = '';
+    formMessage.className = 'form-message';
+
+    try {
+      const res = await supabaseInsert('founding_waitlist', {
+        email,
+        referral_source: document.referrer || 'direct',
+      });
+
+      if (res.ok || res.status === 201) {
+        formMessage.textContent = 'You\'re on the list! Redirecting to sign up...';
+        formMessage.className = 'form-message success';
+        // Reload counts
+        loadCounts();
+        // Redirect to app signup after a beat
+        setTimeout(() => {
+          window.location.href = `${APP_URL}/auth/login?email=${encodeURIComponent(email)}&ref=founder`;
+        }, 1500);
+      } else if (res.status === 409) {
+        // Duplicate email — still redirect them to sign up
+        formMessage.textContent = 'Welcome back! Redirecting to sign up...';
+        formMessage.className = 'form-message success';
+        setTimeout(() => {
+          window.location.href = `${APP_URL}/auth/login?email=${encodeURIComponent(email)}&ref=founder`;
+        }, 1500);
+      } else {
+        const body = await res.text();
+        if (body.includes('duplicate') || body.includes('unique')) {
+          formMessage.textContent = 'Welcome back! Redirecting to sign up...';
+          formMessage.className = 'form-message success';
+          setTimeout(() => {
+            window.location.href = `${APP_URL}/auth/login?email=${encodeURIComponent(email)}&ref=founder`;
+          }, 1500);
+        } else {
+          formMessage.textContent = 'Something went wrong. Please try again.';
+          formMessage.className = 'form-message error';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Claim Your Spot';
+        }
+      }
+    } catch (err) {
+      formMessage.textContent = 'Connection error. Please try again.';
+      formMessage.className = 'form-message error';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Claim Your Spot';
+    }
+  });
 </script>
 </body>
 </html>
